@@ -18,12 +18,13 @@
 
 package com.viliussutkus89.iamspeed.ui
 
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.viliussutkus89.iamspeed.BuildConfig
 import com.viliussutkus89.iamspeed.R
 import com.viliussutkus89.iamspeed.databinding.FragmentAboutBinding
 
@@ -35,7 +36,20 @@ class AboutFragment: Fragment(R.layout.fragment_about) {
         savedInstanceState: Bundle?
     ): View {
         return FragmentAboutBinding.inflate(inflater, container, false).apply {
-            version = BuildConfig.VERSION_NAME
+            version = getVersionName()
         }.root
+    }
+
+    private fun getVersionName(): String {
+        val context = requireContext()
+        val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.packageManager.getPackageInfo(
+                context.packageName,
+                PackageManager.PackageInfoFlags.of(0)
+            )
+        } else {
+            context.packageManager.getPackageInfo(context.packageName, 0)
+        }
+        return packageInfo.versionName ?: "Unknown";
     }
 }
