@@ -11,8 +11,8 @@ android {
         minSdk 14
         targetSdk 36
 
-        versionCode 311
-        versionName "1.2.6"
+        versionCode 321
+        versionName "1.2.7"
         if (project.hasProperty('test_build')) {
             versionNameSuffix = ".unreleased"
             applicationIdSuffix = ".unreleased"
