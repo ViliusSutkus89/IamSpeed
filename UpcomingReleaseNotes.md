@@ -1,0 +1,1 @@
+Add FOREGROUND_SERVICE_LOCATION permission
